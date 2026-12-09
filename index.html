@@ -535,8 +535,8 @@
 
                         <div class="bg-white/15 backdrop-blur-sm rounded-xl p-1 flex text-xs font-bold">
                             <button onclick="setFastingProtocol(14)" id="proto-14" class="px-2 py-1 rounded-lg transition">14:10</button>
+                            <button onclick="setFastingProtocol(15)" id="proto-15" class="px-2 py-1 rounded-lg transition">15:9</button>
                             <button onclick="setFastingProtocol(16)" id="proto-16" class="px-2 py-1 rounded-lg bg-white text-sage-700 shadow-sm transition">16:8</button>
-                            <button onclick="setFastingProtocol(18)" id="proto-18" class="px-2 py-1 rounded-lg transition">18:6</button>
                         </div>
                     </div>
 
@@ -1274,14 +1274,21 @@
 
         function setFastingProtocol(hours) {
             appState.fastingTargetHours = hours;
-            [14, 16, 18].forEach(h => {
+            persistLocally();
+            [14, 15, 16].forEach(h => {
                 const btn = document.getElementById(`proto-${h}`);
+                if (!btn) return;
                 if (h === hours) {
                     btn.classList.add('bg-white', 'text-sage-700', 'shadow-sm');
                 } else {
                     btn.classList.remove('bg-white', 'text-sage-700', 'shadow-sm');
                 }
             });
+
+            const goalBadge = document.getElementById('fasting-goal-badge');
+            if (goalBadge) {
+                goalBadge.textContent = `Goal: ${hours}:${24 - hours}`;
+            }
 
             const completedLogs = appState.logs.filter(l =>
                 (l.firstBite && l.lastBite) || (l.fastingHours !== null && l.fastingHours !== undefined && l.fastingHours > 0)
