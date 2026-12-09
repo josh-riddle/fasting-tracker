@@ -1353,6 +1353,7 @@
            INSIGHTS TAB: STREAK, SMOOTHED CHARTS (NO FAKE DAILY DOTS) & AI INSIGHTS
         ============================================================================ */
         function setFastingProtocol(hours) {
+            if (![14, 15, 16].includes(hours)) hours = 16;
             appState.fastingTargetHours = hours;
             persistLocally();
             [14, 15, 16].forEach(h => {
@@ -1698,9 +1699,23 @@
             }
 
             setSyncIndicator('syncing', 'Syncing with Sheet...');
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
+
             try {
-                const res = await fetch(`${appState.scriptUrl}?action=loadAll`);
-                const data = await res.json();
+                const res = await fetch(`${appState.scriptUrl}?action=loadAll`, {
+                    signal: controller.signal,
+                    cache: 'no-store'
+                });
+                clearTimeout(timeoutId);
+
+                const rawText = await res.text();
+                let data;
+                try {
+                    data = JSON.parse(rawText);
+                } catch (parseErr) {
+                    throw new Error('Apps Script returned HTML (check deployment access: Anyone)');
+                }
 
                 if (data.status !== 'ok') {
                     throw new Error(data.message || 'Failed to load Sheet');
@@ -1739,8 +1754,12 @@
 
                 setSyncIndicator('ok', 'Synced · Google Sheet');
             } catch (err) {
+                clearTimeout(timeoutId);
                 console.warn('Sheet sync error, using cached data:', err);
-                setSyncIndicator('error', 'Offline · Using Cached Data');
+                const msg = err.name === 'AbortError'
+                    ? 'Sync Timed Out · Cached Data'
+                    : 'Sync Issue · Check Script Access';
+                setSyncIndicator('error', msg);
             }
         }
 
