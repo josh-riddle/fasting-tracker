@@ -1374,10 +1374,19 @@
                 (l.firstBite && l.lastBite) || (l.fastingHours !== null && l.fastingHours !== undefined && l.fastingHours > 0)
             );
 
+            const todayIso = new Date().toLocaleDateString('en-CA');
             let streak = 0;
             for (let i = completedLogs.length - 1; i >= 0; i--) {
-                const fHrs = Number(completedLogs[i].fastingHours) || 0;
-                if (fHrs >= hours - 0.25) {
+                const log = completedLogs[i];
+                const fHrs = Number(log.fastingHours) || 0;
+                const metGoal = fHrs >= hours - 0.25;
+
+                // Don't break the active streak on today's in-progress entry if she hasn't hit the target yet
+                if (i === completedLogs.length - 1 && log.date === todayIso && !metGoal) {
+                    continue;
+                }
+
+                if (metGoal) {
                     streak++;
                 } else {
                     break;
