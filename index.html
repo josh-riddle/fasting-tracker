@@ -390,7 +390,7 @@
 
                     <div class="text-center flex-1">
                         <div id="meas-date-label" class="font-display font-bold text-base text-ink-900">Nov 11, 2026</div>
-                        <div id="meas-compare-label" class="text-[11px] font-medium text-ink-500">Comparing vs Nov 1, 2026</div>
+                        <div id="meas-compare-label" class="text-[11px] font-medium text-ink-500">Baseline Check-In</div>
                     </div>
 
                     <button onclick="stepMeasurementEntry(1)" class="w-11 h-11 rounded-xl bg-cream-100 hover:bg-cream-200 active:scale-95 flex items-center justify-center text-ink-700 transition" aria-label="Next Measurement">
@@ -415,9 +415,9 @@
                         <button onclick="focusMeasurementInput('weight')" class="text-right bg-cream-100 hover:bg-cream-200 border border-cream-300 rounded-2xl px-3 py-1.5 transition">
                             <div class="text-[10px] font-bold uppercase tracking-wider text-ink-500">Weight</div>
                             <div class="flex items-baseline justify-end gap-1.5">
-                                <span id="diag-weight-val" class="font-display font-extrabold text-lg text-ink-900">138.4</span>
+                                <span id="diag-weight-val" class="font-display font-extrabold text-lg text-ink-900">—</span>
                                 <span class="text-xs font-semibold text-ink-500">lb</span>
-                                <span id="diag-weight-delta" class="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700">−1.2</span>
+                                <span id="diag-weight-delta" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-cream-200 text-ink-500">0.0</span>
                             </div>
                         </button>
                     </div>
@@ -455,56 +455,56 @@
                         <button onclick="focusMeasurementInput('rBicep')" id="badge-rBicep" class="callout-badge absolute left-0 top-[56px] bg-cream-50 border border-cream-300 rounded-xl px-2.5 py-1.5 text-left shadow-sm">
                             <div class="text-[10px] font-bold text-ink-500">R Bicep</div>
                             <div class="flex items-center gap-1">
-                                <span class="font-display font-bold text-xs text-ink-900" data-val>11.2"</span>
-                                <span class="text-[10px] font-bold px-1 rounded" data-delta>−0.1</span>
+                                <span class="font-display font-bold text-xs text-ink-900" data-val>—</span>
+                                <span class="hidden text-[10px] font-bold px-1 rounded" data-delta>0.0</span>
                             </div>
                         </button>
 
                         <button onclick="focusMeasurementInput('bust')" id="badge-bust" class="callout-badge absolute left-0 top-[122px] bg-cream-50 border border-cream-300 rounded-xl px-2.5 py-1.5 text-left shadow-sm">
                             <div class="text-[10px] font-bold text-ink-500">Bust</div>
                             <div class="flex items-center gap-1">
-                                <span class="font-display font-bold text-xs text-ink-900" data-val>34.5"</span>
-                                <span class="text-[10px] font-bold px-1 rounded" data-delta>0.0</span>
+                                <span class="font-display font-bold text-xs text-ink-900" data-val>—</span>
+                                <span class="hidden text-[10px] font-bold px-1 rounded" data-delta>0.0</span>
                             </div>
                         </button>
 
                         <button onclick="focusMeasurementInput('hip')" id="badge-hip" class="callout-badge absolute left-0 top-[190px] bg-cream-50 border border-cream-300 rounded-xl px-2.5 py-1.5 text-left shadow-sm">
                             <div class="text-[10px] font-bold text-ink-500">Hip</div>
                             <div class="flex items-center gap-1">
-                                <span class="font-display font-bold text-xs text-ink-900" data-val>38.0"</span>
-                                <span class="text-[10px] font-bold px-1 rounded" data-delta>−0.5</span>
+                                <span class="font-display font-bold text-xs text-ink-900" data-val>—</span>
+                                <span class="hidden text-[10px] font-bold px-1 rounded" data-delta>0.0</span>
                             </div>
                         </button>
 
                         <button onclick="focusMeasurementInput('rThigh')" id="badge-rThigh" class="callout-badge absolute left-0 top-[258px] bg-cream-50 border border-cream-300 rounded-xl px-2.5 py-1.5 text-left shadow-sm">
                             <div class="text-[10px] font-bold text-ink-500">R Thigh</div>
                             <div class="flex items-center gap-1">
-                                <span class="font-display font-bold text-xs text-ink-900" data-val>21.5"</span>
-                                <span class="text-[10px] font-bold px-1 rounded" data-delta>−0.2</span>
+                                <span class="font-display font-bold text-xs text-ink-900" data-val>—</span>
+                                <span class="hidden text-[10px] font-bold px-1 rounded" data-delta>0.0</span>
                             </div>
                         </button>
 
                         <button onclick="focusMeasurementInput('lBicep')" id="badge-lBicep" class="callout-badge absolute right-0 top-[56px] bg-cream-50 border border-cream-300 rounded-xl px-2.5 py-1.5 text-right shadow-sm">
                             <div class="text-[10px] font-bold text-ink-500">L Bicep</div>
                             <div class="flex items-center justify-end gap-1">
-                                <span class="font-display font-bold text-xs text-ink-900" data-val>11.1"</span>
-                                <span class="text-[10px] font-bold px-1 rounded" data-delta>−0.1</span>
+                                <span class="font-display font-bold text-xs text-ink-900" data-val>—</span>
+                                <span class="hidden text-[10px] font-bold px-1 rounded" data-delta>0.0</span>
                             </div>
                         </button>
 
                         <button onclick="focusMeasurementInput('waist')" id="badge-waist" class="callout-badge absolute right-0 top-[128px] bg-cream-50 border border-cream-300 rounded-xl px-2.5 py-1.5 text-right shadow-sm">
                             <div class="text-[10px] font-bold text-ink-500">Waist</div>
                             <div class="flex items-center justify-end gap-1">
-                                <span class="font-display font-bold text-xs text-ink-900" data-val>27.2"</span>
-                                <span class="text-[10px] font-bold px-1 rounded" data-delta>−0.6</span>
+                                <span class="font-display font-bold text-xs text-ink-900" data-val>—</span>
+                                <span class="hidden text-[10px] font-bold px-1 rounded" data-delta>0.0</span>
                             </div>
                         </button>
 
                         <button onclick="focusMeasurementInput('lThigh')" id="badge-lThigh" class="callout-badge absolute right-0 top-[258px] bg-cream-50 border border-cream-300 rounded-xl px-2.5 py-1.5 text-right shadow-sm">
                             <div class="text-[10px] font-bold text-ink-500">L Thigh</div>
                             <div class="flex items-center justify-end gap-1">
-                                <span class="font-display font-bold text-xs text-ink-900" data-val>21.4"</span>
-                                <span class="text-[10px] font-bold px-1 rounded" data-delta>−0.3</span>
+                                <span class="font-display font-bold text-xs text-ink-900" data-val>—</span>
+                                <span class="hidden text-[10px] font-bold px-1 rounded" data-delta>0.0</span>
                             </div>
                         </button>
                     </div>
@@ -514,7 +514,7 @@
                 <div class="bg-white rounded-3xl p-4 shadow-sm border border-cream-300/70 space-y-3">
                     <div class="flex items-center justify-between">
                         <h3 class="font-display font-bold text-sm uppercase tracking-wider text-ink-700">Edit Check-In Values</h3>
-                        <span class="text-[11px] font-medium text-ink-400">Inches & lbs</span>
+                        <span class="text-[11px] font-medium text-ink-400">Inches & lbs · Leave blank if unmeasured</span>
                     </div>
 
                     <div id="measurement-inputs-grid" class="grid grid-cols-2 gap-2.5"></div>
@@ -732,14 +732,14 @@
                 {
                     date: new Date().toLocaleDateString('en-CA'),
                     displayDate: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-                    weight: 0,
-                    rBicep: 0,
-                    lBicep: 0,
-                    bust: 0,
-                    waist: 0,
-                    hip: 0,
-                    rThigh: 0,
-                    lThigh: 0
+                    weight: null,
+                    rBicep: null,
+                    lBicep: null,
+                    bust: null,
+                    waist: null,
+                    hip: null,
+                    rThigh: null,
+                    lThigh: null
                 }
             ],
             trendSeries: [],
@@ -760,16 +760,30 @@
         let isDirty = false;
         let trendChartInstance = null;
 
+        function normalizeMeasurementEntry(m) {
+            if (!m) return m;
+            const clean = { ...m };
+            ['weight', 'rBicep', 'lBicep', 'bust', 'waist', 'hip', 'rThigh', 'lThigh'].forEach(k => {
+                const v = clean[k];
+                clean[k] = (v !== null && v !== undefined && v !== '' && Number(v) > 0) ? Number(v) : null;
+            });
+            return clean;
+        }
+
         function loadState() {
             try {
                 const saved = localStorage.getItem(STORAGE_KEY);
                 if (saved) {
                     const parsed = JSON.parse(saved);
-                    return {
+                    const merged = {
                         ...defaultState,
                         ...parsed,
                         scriptUrl: parsed.scriptUrl || DEFAULT_SCRIPT_URL
                     };
+                    if (Array.isArray(merged.measurements)) {
+                        merged.measurements = merged.measurements.map(normalizeMeasurementEntry);
+                    }
+                    return merged;
                 }
             } catch (e) {
                 console.warn('LocalStorage unavailable, using in-memory state');
@@ -1031,7 +1045,6 @@
 
         function autoResizeTextarea(el) {
             if (!el) return;
-            // Temporarily reset height so scrollHeight reflects actual content height
             el.style.height = '0px';
             const scrollH = el.scrollHeight;
             el.style.height = scrollH > 0 ? Math.min(scrollH, 220) + 'px' : '';
@@ -1137,6 +1150,9 @@
             }
         }
 
+        /* ============================================================================
+           MEASUREMENTS TAB: Null-Safe Partial Check-Ins & Per-Zone Prior Lookup
+        ============================================================================ */
         const MEAS_FIELDS = [
             { key: 'weight', label: 'Weight', unit: 'lb', step: '0.1' },
             { key: 'waist',  label: 'Waist',  unit: 'in', step: '0.1' },
@@ -1153,83 +1169,137 @@
             return val > 0 ? `+${val.toFixed(1)}` : `−${Math.abs(val).toFixed(1)}`;
         }
 
+        // Finds the most recent prior entry before `idx` that actually recorded a value for `key`
+        function findPreviousMetricValue(idx, key) {
+            for (let i = idx - 1; i >= 0; i--) {
+                const v = appState.measurements[i][key];
+                if (v !== null && v !== undefined && !isNaN(Number(v)) && Number(v) > 0) {
+                    return { value: Number(v), dateLabel: appState.measurements[i].displayDate };
+                }
+            }
+            return null;
+        }
+
         function renderMeasurementsTab() {
             const idx = appState.currentMeasIndex;
             const curr = appState.measurements[idx];
-            const prev = idx > 0 ? appState.measurements[idx - 1] : curr;
+            const prev = idx > 0 ? appState.measurements[idx - 1] : null;
 
             document.getElementById('meas-date-label').textContent = curr.displayDate;
             document.getElementById('meas-compare-label').textContent =
-                idx > 0 ? `Comparing vs ${prev.displayDate}` : 'Baseline Check-In';
+                prev ? `Comparing vs prior recorded values (${prev.displayDate})` : 'Baseline Check-In';
 
             updateMeasurementDiagramOnly();
 
             const grid = document.getElementById('measurement-inputs-grid');
-            grid.innerHTML = MEAS_FIELDS.map(f => `
-                <div class="bg-cream-100 rounded-2xl p-2.5 border border-cream-300/70 flex items-center justify-between">
-                    <label for="meas-in-${f.key}" class="text-xs font-bold text-ink-700">${f.label}</label>
-                    <div class="flex items-center gap-1">
-                        <input id="meas-in-${f.key}" type="number" inputmode="decimal" step="${f.step}" value="${curr[f.key]}"
-                            oninput="updateMeasurementField('${f.key}', this.value, false)"
-                            onchange="updateMeasurementField('${f.key}', this.value, true)"
-                            class="w-16 text-right bg-white rounded-lg px-2 py-1 text-sm font-bold text-ink-900 border border-cream-300 focus:outline-none focus:border-sage-500">
-                        <span class="text-[11px] font-semibold text-ink-400 w-4">${f.unit}</span>
+            grid.innerHTML = MEAS_FIELDS.map(f => {
+                const valStr = (curr[f.key] !== null && curr[f.key] !== undefined && curr[f.key] > 0) ? curr[f.key] : '';
+                return `
+                    <div class="bg-cream-100 rounded-2xl p-2.5 border border-cream-300/70 flex items-center justify-between">
+                        <label for="meas-in-${f.key}" class="text-xs font-bold text-ink-700">${f.label}</label>
+                        <div class="flex items-center gap-1">
+                            <input id="meas-in-${f.key}" type="number" inputmode="decimal" step="${f.step}" value="${valStr}" placeholder="—"
+                                oninput="updateMeasurementField('${f.key}', this.value, false)"
+                                onchange="updateMeasurementField('${f.key}', this.value, true)"
+                                class="w-16 text-right bg-white rounded-lg px-2 py-1 text-sm font-bold text-ink-900 placeholder-ink-300 border border-cream-300 focus:outline-none focus:border-sage-500">
+                            <span class="text-[11px] font-semibold text-ink-400 w-4">${f.unit}</span>
+                        </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function updateMeasurementDiagramOnly() {
             const idx = appState.currentMeasIndex;
             const curr = appState.measurements[idx];
-            const prev = idx > 0 ? appState.measurements[idx - 1] : curr;
 
-            const wDelta = +(curr.weight - prev.weight).toFixed(1);
-            document.getElementById('diag-weight-val').textContent = (Number(curr.weight) || 0).toFixed(1);
+            // Weight pill
+            const currWeight = (curr.weight !== null && curr.weight !== undefined && curr.weight > 0) ? Number(curr.weight) : null;
+            const prevWeightObj = findPreviousMetricValue(idx, 'weight');
+            const wValEl = document.getElementById('diag-weight-val');
             const wBadge = document.getElementById('diag-weight-delta');
-            wBadge.textContent = formatDelta(wDelta);
-            wBadge.className = `text-[11px] font-bold px-1.5 py-0.5 rounded-md ${
-                wDelta < 0 ? 'bg-emerald-100 text-emerald-700' : wDelta > 0 ? 'bg-amber-100 text-amber-800' : 'bg-cream-200 text-ink-500'
-            }`;
 
+            if (currWeight !== null) {
+                wValEl.textContent = currWeight.toFixed(1);
+                if (prevWeightObj) {
+                    const wDelta = +(currWeight - prevWeightObj.value).toFixed(1);
+                    wBadge.textContent = formatDelta(wDelta);
+                    wBadge.className = `text-[11px] font-bold px-1.5 py-0.5 rounded-md ${
+                        wDelta < 0 ? 'bg-emerald-100 text-emerald-700' : wDelta > 0 ? 'bg-amber-100 text-amber-800' : 'bg-cream-200 text-ink-500'
+                    }`;
+                } else {
+                    wBadge.className = 'hidden';
+                }
+            } else {
+                wValEl.textContent = '—';
+                wBadge.className = 'hidden';
+            }
+
+            // 7 circumference zones
             ['rBicep', 'lBicep', 'bust', 'waist', 'hip', 'rThigh', 'lThigh'].forEach(key => {
-                const val = Number(curr[key]) || 0;
-                const delta = +(val - (Number(prev[key]) || 0)).toFixed(1);
+                const rawVal = curr[key];
+                const val = (rawVal !== null && rawVal !== undefined && rawVal > 0) ? Number(rawVal) : null;
+                const prevObj = findPreviousMetricValue(idx, key);
                 const badge = document.getElementById(`badge-${key}`);
                 const zone = document.getElementById(`zone-${key}`);
 
-                if (badge) {
-                    badge.querySelector('[data-val]').textContent = `${val.toFixed(1)}"`;
-                    const deltaEl = badge.querySelector('[data-delta]');
-                    deltaEl.textContent = formatDelta(delta);
+                if (!badge) return;
+                const valEl = badge.querySelector('[data-val]');
+                const deltaEl = badge.querySelector('[data-delta]');
 
-                    if (delta < 0) {
-                        badge.classList.remove('border-cream-300', 'border-amber-300');
-                        badge.classList.add('border-emerald-400', 'bg-emerald-50/70');
-                        deltaEl.className = 'text-[10px] font-bold px-1 rounded bg-emerald-100 text-emerald-700';
-                        if (zone) zone.setAttribute('stroke', '#10B981');
-                    } else if (delta > 0) {
-                        badge.classList.remove('border-cream-300', 'border-emerald-400', 'bg-emerald-50/70');
-                        badge.classList.add('border-amber-300');
-                        deltaEl.className = 'text-[10px] font-bold px-1 rounded bg-amber-100 text-amber-800';
-                        if (zone) zone.setAttribute('stroke', '#D97706');
-                    } else {
-                        badge.classList.remove('border-emerald-400', 'border-amber-300', 'bg-emerald-50/70');
-                        badge.classList.add('border-cream-300');
-                        deltaEl.className = 'text-[10px] font-bold px-1 rounded bg-cream-200 text-ink-500';
-                        if (zone) zone.setAttribute('stroke', '#5C836B');
-                    }
+                if (val === null) {
+                    valEl.textContent = '—';
+                    deltaEl.className = 'hidden';
+                    badge.classList.remove('border-emerald-400', 'border-amber-300', 'bg-emerald-50/70');
+                    badge.classList.add('border-cream-300');
+                    if (zone) zone.setAttribute('stroke', '#B8AFA3');
+                    return;
+                }
+
+                valEl.textContent = `${val.toFixed(1)}"`;
+
+                if (!prevObj) {
+                    deltaEl.className = 'hidden';
+                    badge.classList.remove('border-emerald-400', 'border-amber-300', 'bg-emerald-50/70');
+                    badge.classList.add('border-cream-300');
+                    if (zone) zone.setAttribute('stroke', '#5C836B');
+                    return;
+                }
+
+                const delta = +(val - prevObj.value).toFixed(1);
+                deltaEl.textContent = formatDelta(delta);
+
+                if (delta < 0) {
+                    badge.classList.remove('border-cream-300', 'border-amber-300');
+                    badge.classList.add('border-emerald-400', 'bg-emerald-50/70');
+                    deltaEl.className = 'text-[10px] font-bold px-1 rounded bg-emerald-100 text-emerald-700';
+                    if (zone) zone.setAttribute('stroke', '#10B981');
+                } else if (delta > 0) {
+                    badge.classList.remove('border-cream-300', 'border-emerald-400', 'bg-emerald-50/70');
+                    badge.classList.add('border-amber-300');
+                    deltaEl.className = 'text-[10px] font-bold px-1 rounded bg-amber-100 text-amber-800';
+                    if (zone) zone.setAttribute('stroke', '#D97706');
+                } else {
+                    badge.classList.remove('border-emerald-400', 'border-amber-300', 'bg-emerald-50/70');
+                    badge.classList.add('border-cream-300');
+                    deltaEl.className = 'text-[10px] font-bold px-1 rounded bg-cream-200 text-ink-500';
+                    if (zone) zone.setAttribute('stroke', '#5C836B');
                 }
             });
         }
 
         function updateMeasurementField(key, rawVal, commitFormat = false) {
             const curr = appState.measurements[appState.currentMeasIndex];
-            curr[key] = parseFloat(rawVal) || 0;
+            if (rawVal === '' || rawVal === null || rawVal === undefined) {
+                curr[key] = null;
+            } else {
+                const parsed = parseFloat(rawVal);
+                curr[key] = (!isNaN(parsed) && parsed > 0) ? parsed : null;
+            }
             updateMeasurementDiagramOnly();
             if (commitFormat) {
                 const el = document.getElementById(`meas-in-${key}`);
-                if (el) el.value = curr[key];
+                if (el) el.value = curr[key] !== null ? curr[key] : '';
             }
             markDirty();
         }
@@ -1256,15 +1326,22 @@
         }
 
         function createNewMeasurementEntry() {
-            const latest = appState.measurements[appState.measurements.length - 1];
             const today = new Date();
             const iso = today.toISOString().slice(0, 10);
             const disp = today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
+            // Start new check-in blank (nulls) so unmeasured zones stay unmeasured instead of duplicating prior values
             appState.measurements.push({
-                ...latest,
                 date: iso,
-                displayDate: disp
+                displayDate: disp,
+                weight: null,
+                rBicep: null,
+                lBicep: null,
+                bust: null,
+                waist: null,
+                hip: null,
+                rThigh: null,
+                lThigh: null
             });
             appState.currentMeasIndex = appState.measurements.length - 1;
             renderMeasurementsTab();
@@ -1272,6 +1349,9 @@
             showToast(`Started new check-in for ${disp}`);
         }
 
+        /* ============================================================================
+           INSIGHTS TAB: STREAK, SMOOTHED CHARTS (NO FAKE DAILY DOTS) & AI INSIGHTS
+        ============================================================================ */
         function setFastingProtocol(hours) {
             appState.fastingTargetHours = hours;
             persistLocally();
@@ -1373,7 +1453,11 @@
                 return;
             }
 
-            const validSeries = appState.trendSeries.filter(d => d[appState.chartMetric] !== null && d[appState.chartMetric] !== undefined && d[appState.chartMetric] > 0);
+            // Only include dates where this specific metric was actually recorded (no carried-forward fake daily dots)
+            const validSeries = appState.trendSeries.filter(d =>
+                d[appState.chartMetric] !== null && d[appState.chartMetric] !== undefined && d[appState.chartMetric] > 0
+            );
+
             if (validSeries.length === 0) {
                 if (trendChartInstance) {
                     trendChartInstance.destroy();
@@ -1417,19 +1501,21 @@
                             backgroundColor: colorMap.fill,
                             borderWidth: 3,
                             fill: true,
+                            spanGaps: true,
                             tension: 0.38,
-                            pointRadius: 3.5,
+                            pointRadius: 4,
                             pointBackgroundColor: colorMap.line
                         },
-                        ...(appState.chartSmoothing !== 'raw' ? [{
-                            label: 'Daily Raw',
+                        ...(appState.chartSmoothing !== 'raw' && validValues.length > 1 ? [{
+                            label: 'Recorded Value',
                             data: validValues,
                             borderColor: 'rgba(148, 158, 152, 0.45)',
                             borderWidth: 1.5,
                             borderDash: [4, 4],
                             fill: false,
+                            spanGaps: true,
                             tension: 0.2,
-                            pointRadius: 2
+                            pointRadius: 2.5
                         }] : [])
                     ]
                 },
@@ -1548,7 +1634,9 @@
 
             const measByDate = {};
             appState.measurements.forEach(m => {
-                if (m.weight > 0 || m.waist > 0) measByDate[m.date] = m;
+                if ((m.weight && m.weight > 0) || (m.waist && m.waist > 0)) {
+                    measByDate[m.date] = m;
+                }
             });
 
             const dateSet = new Set([
@@ -1565,14 +1653,10 @@
             const logByDate = {};
             populatedLogs.forEach(l => { logByDate[l.date] = l; });
 
-            let lastWeight = null;
-            let lastWaist = null;
-
             appState.trendSeries = sortedDates.map(isoDate => {
-                if (measByDate[isoDate]) {
-                    if (measByDate[isoDate].weight > 0) lastWeight = measByDate[isoDate].weight;
-                    if (measByDate[isoDate].waist > 0) lastWaist = measByDate[isoDate].waist;
-                }
+                const measEntry = measByDate[isoDate];
+                const weightVal = (measEntry && measEntry.weight > 0) ? Number(measEntry.weight) : null;
+                const waistVal = (measEntry && measEntry.waist > 0) ? Number(measEntry.waist) : null;
 
                 const logEntry = logByDate[isoDate];
                 let fHrs = null;
@@ -1585,14 +1669,14 @@
                         ? Number(logEntry.fastingHours)
                         : (win.fastingHours ? parseFloat(win.fastingHours) : null);
                     label = logEntry.displayDate.split(', ')[1] || logEntry.sheetDate;
-                } else if (measByDate[isoDate]) {
-                    label = measByDate[isoDate].displayDate.split(', ')[0] || isoDate;
+                } else if (measEntry) {
+                    label = measEntry.displayDate.split(', ')[0] || isoDate;
                 }
 
                 return {
                     label: label,
-                    weight: lastWeight,
-                    waist: lastWaist,
+                    weight: weightVal,
+                    waist: waistVal,
                     fasting: fHrs
                 };
             });
@@ -1629,7 +1713,7 @@
                 }
 
                 if (Array.isArray(data.measurements) && data.measurements.length > 0) {
-                    appState.measurements = data.measurements;
+                    appState.measurements = data.measurements.map(normalizeMeasurementEntry);
                     appState.currentMeasIndex = appState.measurements.length - 1;
                 }
 
