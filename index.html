@@ -1169,7 +1169,6 @@
             return val > 0 ? `+${val.toFixed(1)}` : `−${Math.abs(val).toFixed(1)}`;
         }
 
-        // Finds the most recent prior entry before `idx` that actually recorded a value for `key`
         function findPreviousMetricValue(idx, key) {
             for (let i = idx - 1; i >= 0; i--) {
                 const v = appState.measurements[i][key];
@@ -1213,7 +1212,6 @@
             const idx = appState.currentMeasIndex;
             const curr = appState.measurements[idx];
 
-            // Weight pill
             const currWeight = (curr.weight !== null && curr.weight !== undefined && curr.weight > 0) ? Number(curr.weight) : null;
             const prevWeightObj = findPreviousMetricValue(idx, 'weight');
             const wValEl = document.getElementById('diag-weight-val');
@@ -1235,7 +1233,6 @@
                 wBadge.className = 'hidden';
             }
 
-            // 7 circumference zones
             ['rBicep', 'lBicep', 'bust', 'waist', 'hip', 'rThigh', 'lThigh'].forEach(key => {
                 const rawVal = curr[key];
                 const val = (rawVal !== null && rawVal !== undefined && rawVal > 0) ? Number(rawVal) : null;
@@ -1330,7 +1327,6 @@
             const iso = today.toISOString().slice(0, 10);
             const disp = today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
-            // Start new check-in blank (nulls) so unmeasured zones stay unmeasured instead of duplicating prior values
             appState.measurements.push({
                 date: iso,
                 displayDate: disp,
@@ -1350,7 +1346,7 @@
         }
 
         /* ============================================================================
-           INSIGHTS TAB: STREAK, SMOOTHED CHARTS (NO FAKE DAILY DOTS) & AI INSIGHTS
+           INSIGHTS TAB: STREAK, SMOOTHED CHARTS & AI INSIGHTS
         ============================================================================ */
         function setFastingProtocol(hours) {
             if (![14, 15, 16].includes(hours)) hours = 16;
@@ -1382,7 +1378,6 @@
                 const fHrs = Number(log.fastingHours) || 0;
                 const metGoal = fHrs >= hours - 0.25;
 
-                // Don't break the active streak on today's in-progress entry if she hasn't hit the target yet
                 if (i === completedLogs.length - 1 && log.date === todayIso && !metGoal) {
                     continue;
                 }
@@ -1463,7 +1458,6 @@
                 return;
             }
 
-            // Only include dates where this specific metric was actually recorded (no carried-forward fake daily dots)
             const validSeries = appState.trendSeries.filter(d =>
                 d[appState.chartMetric] !== null && d[appState.chartMetric] !== undefined && d[appState.chartMetric] > 0
             );
@@ -1700,13 +1694,10 @@
 
             setSyncIndicator('syncing', 'Syncing with Sheet...');
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 12000);
+            const timeoutId = setTimeout(() => controller.abort(), 25000);
 
             try {
-                const res = await fetch(`${appState.scriptUrl}?action=loadAll`, {
-                    signal: controller.signal,
-                    cache: 'no-store'
-                });
+                const res = await fetch(`${appState.scriptUrl}?action=loadAll`, { signal: controller.signal });
                 clearTimeout(timeoutId);
 
                 const rawText = await res.text();
@@ -1714,7 +1705,7 @@
                 try {
                     data = JSON.parse(rawText);
                 } catch (parseErr) {
-                    throw new Error('Apps Script returned HTML (check deployment access: Anyone)');
+                    throw new Error('Apps Script returned HTML instead of JSON (check Web App permissions)');
                 }
 
                 if (data.status !== 'ok') {
@@ -1757,7 +1748,7 @@
                 clearTimeout(timeoutId);
                 console.warn('Sheet sync error, using cached data:', err);
                 const msg = err.name === 'AbortError'
-                    ? 'Sync Timed Out · Cached Data'
+                    ? 'Sync Timed Out · Using Cached Data'
                     : 'Sync Issue · Check Script Access';
                 setSyncIndicator('error', msg);
             }
@@ -1861,7 +1852,7 @@
         window.onload = function () {
             renderLogTab();
             renderMeasurementsTab();
-            switchTab(appState.activeTab || 'log');
+            switchTab('log');
             loadFromGoogleSheet();
         };
     </script>
